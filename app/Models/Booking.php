@@ -19,6 +19,9 @@ class Booking extends Model
         'total_price',
         'status',
         'expires_at',
+        'checked_in_at',
+        'checked_in_by',
+        'block_reason',
     ];
 
     protected function casts(): array
@@ -27,6 +30,7 @@ class Booking extends Model
             'booking_date' => 'date:Y-m-d',
             'total_price' => 'integer',
             'expires_at' => 'datetime',
+            'checked_in_at' => 'datetime',
         ];
     }
 
