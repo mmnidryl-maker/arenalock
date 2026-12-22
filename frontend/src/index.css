@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-app: #121824;
+  --bg-sidebar: #1A2130;
+  --bg-card: #1E2638;
+  --bg-input: #121824;
+  --border-line: #242E42;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --accent: #FF6B00;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(255, 107, 0, 0.15);
+}
+
+[data-theme="light"] {
+  --bg-app: #FDF8F2;
+  --bg-sidebar: #F5ECE0;
+  --bg-card: #FFFFFF;
+  --bg-input: #FDF8F2;
+  --border-line: #E6D8C5;
+  --text-main: #3B2F2F;
+  --text-muted: #78655A;
+  --accent: #D97706;
+  --accent-hover: #B45309;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+}
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-sidebar: var(--bg-sidebar);
+  --color-card: var(--bg-card);
+  --color-input: var(--bg-input);
+  --color-line: var(--border-line);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* Animasi circular reveal saat ganti tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

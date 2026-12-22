@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const ROLE_HOME = {
   USER: '/user',
@@ -18,6 +20,7 @@ const DEMO_ACCOUNTS = [
 
 export default function Login() {
   const { login, register } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState('login');
@@ -50,28 +53,47 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl">
+    <div className="min-h-screen bg-app text-main flex items-center justify-center p-4 relative">
+      {/* Tombol Toggle Tema */}
+      <button
+        onClick={toggleTheme}
+        title={theme === 'dark' ? 'Ganti ke Warm / Earthy' : 'Ganti ke Dark Sporty'}
+        className="absolute top-6 right-6 flex items-center gap-2 rounded-lg border border-line bg-card px-3 py-1.5 text-xs font-medium text-main hover:border-accent transition cursor-pointer"
+      >
+        {theme === 'dark' ? (
+          <>
+            <Sun className="h-4 w-4 text-amber-400" />
+            Light
+          </>
+        ) : (
+          <>
+            <Moon className="h-4 w-4 text-accent" />
+            Dark
+          </>
+        )}
+      </button>
+
+      <div className="w-full max-w-md rounded-2xl border border-line bg-card p-8 shadow-xl">
         <div className="flex items-center gap-2.5 mb-6">
-          <div className="h-9 w-9 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-slate-950 text-lg">
+          <div className="h-10 w-10 rounded-lg bg-accent flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-orange-600/20">
             A
           </div>
           <div>
-            <h1 className="text-xl font-bold leading-tight">ArenaLock</h1>
-            <p className="text-xs text-slate-400">Sports Arena Booking & Operations</p>
+            <h1 className="text-xl font-bold leading-tight text-main tracking-tight">ArenaLock</h1>
+            <p className="text-xs text-muted">Sports Arena Booking & Operations</p>
           </div>
         </div>
 
         {/* Switch Login / Register */}
-        <div className="grid grid-cols-2 rounded-lg bg-slate-950 p-1 mb-6 border border-slate-800">
+        <div className="grid grid-cols-2 rounded-lg bg-input p-1 mb-6 border border-line">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError('');
             }}
-            className={`rounded-md py-2 text-sm font-medium transition cursor-pointer ${
-              mode === 'login' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+            className={`rounded-md py-2 text-sm font-semibold transition cursor-pointer ${
+              mode === 'login' ? 'bg-accent text-white shadow' : 'text-muted hover:text-main'
             }`}
           >
             Login
@@ -82,8 +104,8 @@ export default function Login() {
               setMode('register');
               setError('');
             }}
-            className={`rounded-md py-2 text-sm font-medium transition cursor-pointer ${
-              mode === 'register' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+            className={`rounded-md py-2 text-sm font-semibold transition cursor-pointer ${
+              mode === 'register' ? 'bg-accent text-white shadow' : 'text-muted hover:text-main'
             }`}
           >
             Register
@@ -91,7 +113,7 @@ export default function Login() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-300">
+          <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-500">
             {error}
           </div>
         )}
@@ -99,52 +121,52 @@ export default function Login() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="block text-sm text-slate-300 mb-1">Nama Lengkap</label>
+              <label className="block text-sm text-main mb-1 font-medium">Nama Lengkap</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nama kamu"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-line bg-input px-3.5 py-2.5 text-sm text-main placeholder:text-muted focus:border-accent focus:outline-none"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-sm text-slate-300 mb-1">Email</label>
+            <label className="block text-sm text-main mb-1 font-medium">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@arenalock.test"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-lg border border-line bg-input px-3.5 py-2.5 text-sm text-main placeholder:text-muted focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-slate-300 mb-1">Password</label>
+            <label className="block text-sm text-main mb-1 font-medium">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-lg border border-line bg-input px-3.5 py-2.5 text-sm text-main placeholder:text-muted focus:border-accent focus:outline-none"
             />
           </div>
 
           {mode === 'register' && (
             <div>
-              <label className="block text-sm text-slate-300 mb-1">Konfirmasi Password</label>
+              <label className="block text-sm text-main mb-1 font-medium">Konfirmasi Password</label>
               <input
                 type="password"
                 required
                 value={passwordConfirm}
                 onChange={(e) => setPasswordConfirm(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-line bg-input px-3.5 py-2.5 text-sm text-main placeholder:text-muted focus:border-accent focus:outline-none"
               />
             </div>
           )}
@@ -152,15 +174,15 @@ export default function Login() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 py-2.5 text-sm font-semibold text-slate-950 transition cursor-pointer"
+            className="w-full rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-60 py-2.5 text-sm font-bold text-white transition cursor-pointer shadow-lg shadow-orange-600/20"
           >
             {submitting ? 'Memproses...' : mode === 'login' ? 'Masuk' : 'Daftar Akun'}
           </button>
         </form>
 
         {mode === 'login' && (
-          <div className="mt-6 pt-5 border-t border-slate-800">
-            <p className="text-xs text-slate-400 mb-2.5">Isi cepat akun uji (password: password123):</p>
+          <div className="mt-6 pt-5 border-t border-line">
+            <p className="text-xs text-muted mb-2.5">Isi cepat akun uji (password: password123):</p>
             <div className="grid grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map((acc) => (
                 <button
@@ -170,7 +192,7 @@ export default function Login() {
                     setEmail(acc.email);
                     setPassword('password123');
                   }}
-                  className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition cursor-pointer"
+                  className="rounded-lg border border-line bg-input px-2.5 py-1.5 text-xs font-semibold text-main hover:border-accent hover:text-accent transition cursor-pointer"
                 >
                   {acc.label}
                 </button>
